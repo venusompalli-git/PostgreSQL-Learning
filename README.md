@@ -36,8 +36,6 @@ Solution - ```sql SELECT DISTINCT rating FROM film; ```sql
 ## COUNT
 1. The Count function will return the number of input rows that match a specific condition of a query.
 
-```sql SELECT * FROM payment; ```sql
-
 ```sql SELECT COUNT (DISTINCT (amount)) FROM payment; ```sql
 "Retrieves the number of distinct values of amount in the payment table"
 
@@ -133,3 +131,39 @@ Solution - ```sql SELECT title,length FROM film ORDER BY length ASC LIMIT 5;  ``
 - If the previous customer can watch any movie that is 50 minutes or less in run time, how many options does she have?
 
 Solution - ```sql SELECT COUNT(title) FROM film WHERE length <= 50; ```sql
+
+## BETWEEN
+1. The BETWEEN operator can be used to match a value against a range of values:
+   - value BETWEEN low AND high
+3. The BETWEEN operator is the same as:
+   - value >= low AND value <= high
+   - value BETWEEN low AND high
+3. You can also combine BETWEEN with the NOT logical operator:
+   - value NOT BETWEEN low AND high
+4. The NOT BETWEEN operator is the same as:
+   - value < low OR value > high
+   - value NOT BETWEEN low AND high
+5. The BETWEEN operator can also be used with dates. Note that you need to format dates in the ISO 8601 standard format, which is YYYY-MM-DD
+   - date BETWEEN '2007-01-01' AND '2007-02-01'
+6. When using BETWEEN operator with dates that also include timestamp information, pay careful attention to using BETWEEN versus <=, >= comparison operators, due to the fact that a datetime starts at 0:00.
+7. Later on we will study more specific methods for datetime information types.
+
+Q1 - ```sql SELECT * FROM payment WHERE amount BETWEEN 8 and 9; ```sql
+"Retrieves all payment records where the amount is between 8 and 9, including both values"
+
+Q2 - ```sql SELECT * FROM payment WHERE payment_date BETWEEN '2007-02-01' AND '2007-02-15'; ```sql
+"Retrieves the payment happen the first of the february month from the payment table"
+
+## In
+1. In certain cases you want to check for multiple possible value options, for example, if a user’s name shows up IN a list of known names.
+2. We can use the IN operator to create a condition that checks to see if a value is included in a list of multiple options.
+   - The general syntax is:
+   - value IN (option1, option2,...,option_n)
+
+Q1 - ```sql SELECT COUNT(*) FROM payment WHERE amount IN (0.99,1.98,1.99); ```sql
+"Counts the total number of payment records where the amount is 0.99, 1.98, or 1.99"
+
+Q2 - ```sql SELECT * FROM customer WHERE first_name IN ('Jared','Jake','Julie'); ```sql
+"Retrieves all customer records where the first name is Jared, Jake, or Julie"
+
+## LIKE and ILIKE
