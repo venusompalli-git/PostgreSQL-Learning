@@ -1,72 +1,135 @@
 # PostgreSQL-Learning
 My PostgreSQL learning journey with SQL queries, exercises, and practice problems.
 
-**SELECT**
-SELECT film_id FROM film;
+## SELECT
+```sql SELECT film_id FROM film; ```sql
 "Retrieves particular column from table"
 
-SELECT title,rating FROM film;
+```sql SELECT title,rating FROM film; ```sql
 "Retrieves multiple columns from table"
 
-SELECT * FROM film;
+```sql SELECT * FROM film; ```sql
 "Retrieves all columns and rows from table"
 
-SELECT first_name,last_name FROM actor;
+```sql SELECT first_name,last_name FROM actor; ```sql
 "It Retrieves first_name and last_name columns from actor table"
 
 SITUATION : We want to send out a promotional email to our existing customers
-SELECT first_name,last_name,email FROM Customer;
 
-**DISTINCT**
+Solution - ```sql SELECT first_name,last_name,email FROM Customer; ```sql
+
+## DISTINCT
 1. Sometimes a table contains a column that has duplicate values, and you may find yourself in a situation where you only 2. want list of unique/distinct values.
 The DISTINCT keyword can be used to return only the distinct values in a coumn.
 3. It will work or without parenthesis.
 
-SELECT DISTINCT(coumn) FROM table - Query
-SELECT * FROM film;
-SELECT DISTINCT release_year,rental_rate FROM film;
+```sql SELECT DISTINCT(coumn) FROM table ```sql - Query
+
+```sql SELECT * FROM film; ```sql
+
+```sql SELECT DISTINCT release_year,rental_rate FROM film; ```sql
 
 SITUATION : Return only which type of rating in the movies
-SELECT DISTINCT rating FROM film;
 
-COUNT :- The Count function will return the number of input rows that match a specific condition of a query.
-SELECT * FROM payment;
-SELECT COUNT (DISTINCT (amount)) FROM payment;
+Solution - ```sql SELECT DISTINCT rating FROM film; ```sql
+
+## COUNT
+1. The Count function will return the number of input rows that match a specific condition of a query.
+
+```sql SELECT * FROM payment; ```sql
+
+```sql SELECT COUNT (DISTINCT (amount)) FROM payment; ```sql
 "Retrieves the number of distinct values of amount in the payment table"
 
-**WHERE**
+## WHERE
 1. The statement allows us to specify conditions on columns for the rows to be returned.
 2. The WHERE Clause appears immediately after the FROM clause of the SELECT statement.
 3. The conditions are used to filter the rows returned from the SELECT statement.
 4. PostgreSQL provides a variety of standard operators to construct the conditions.
-COMPARISON OPERATORS :
+### COMPARISON OPERATORS :
 - Compare a column value to something
   - Is the Price greater than $3.00?
   - Is the pet's name equal to "Sam"?
-<img width="950" height="541" alt="image" src="https://github.com/user-attachments/assets/842f192c-d840-4cec-871b-234f1faa73af" />
-LOGICAL OPERATORS :
+| Operator | Description |
+
+| `=` | Equal to |
+
+| `>` | Greater than |
+
+| `<` | Less than |
+
+| `>=` | Greater than or equal to |
+
+| `<=` | Less than or equal to |
+
+| `<>` or `!=` | Not equal to |
+
+### LOGICAL OPERATORS :
 - Allows us to combine multiple comparison operatorrs
-  - AND
-  - OR
-  - NOT
+1. AND
+2. OR
+3. NOT
+  
 Syntax - **SELECT column1,column2 FROM table WHERE Conditions**
-Q1 - SELECT * FROM customer WHERE last_name='Ely';
+
+Q1 - ```sql SELECT * FROM customer WHERE last_name='Ely'; ```sql
 "Retrieves the row where the last_name equal to Ely.
-Q2 - **SELECT COUNT(title) FROM film WHERE rental_rate > 4 AND replacement_cost >= 19.99 AND rating = 'R';**
+
+Q2 - ```sql SELECT COUNT(title) FROM film WHERE rental_rate > 4 AND replacement_cost >= 19.99 AND rating = 'R'; ```sql
 "Retrieves the number of rows where the rental_rate > 4 and AND replacement_cost >= 19.99 AND rating = 'R' of title column from film table
-Q3 - SELECT * FROM film WHERE rating != 'R';
+
+Q3 - ```sql SELECT * FROM film WHERE rating != 'R'; ```sql
 "Retrieves the rows where the rating not equal to 'R' from film table
+
 **SITUATION**
 <img width="1419" height="702" alt="image" src="https://github.com/user-attachments/assets/c08af079-b7e2-406c-9499-ddb9b87579c0" />
-Query - SELECT email FROM customer WHERE first_name = 'Nancy' AND last_name = 'Thomas';
+Solution - ```sql SELECT email FROM customer WHERE first_name = 'Nancy' AND last_name = 'Thomas'; ```sql
+
 **SITUATION**
 <img width="1411" height="600" alt="image" src="https://github.com/user-attachments/assets/aefb14de-935f-473b-837c-90ad366375cb" />
-Query - SELECT description FROM film WHERE title = 'Outlaw Hanky';
+Solution - ```sql SELECT description FROM film WHERE title = 'Outlaw Hanky'; ```sql
+
 **SITUATION**
 <img width="1798" height="966" alt="image" src="https://github.com/user-attachments/assets/058966f0-37cf-4f2a-94e9-a60bb70a570d" />
-Query - SELECT phone FROM address WHERE address = '259 Ipoh Drive' OR address2 = '259 Ipoh Drive';
+Solution - ```sql SELECT phone FROM address WHERE address = '259 Ipoh Drive' OR address2 = '259 Ipoh Drive'; ```sql
 
-**ORDER BY**
+## ORDER BY
 1. Can use ORDER BY to sort based on a column value, in either ascending or descending order.
 2. Can also ORDER BY multiple columns and This makes sense when one column has duplicate entries.
-Syntax - **SELECT column_1,column_2 FROM table ORDER BY column_1ASC/DESC**
+
+Syntax - ```sql SELECT column_1,column_2 FROM table ORDER BY column_1ASC/DESC ```sql
+
+```sql SELECT * FROM customer ORDER BY first_name DESC; ```sql 
+"Retrieves the data in the first_name Ascending order from the customer table"
+
+```sql SELECT first_name,last_name FROM customer ORDER BY store_id DESC,first_name ASC; ```sql
+"It Retrieves the first_name,last_name column from table customer with order of store_id DESC and first_name ASC"
+
+
+## LIMIT
+1. The LIMIT command allows us to limit the number of rows returned for a query.
+2. Useful for not wanting to return every single row in a table, but only view the top few rows to get an idea of the table layout.
+3. LIMIT also becomes useful in combination with ORDER BY.
+4. LIMIT goes at the very end of a query request and is the last command to be executed.
+
+Q1 - ```sql SELECT * FROM payment WHERE amount != 0 ORDER BY payment_date DESC LIMIT 10; ```sql
+"Retrieves the latest 10 payment records where the amount is not zero, sorted by payment date in descending order (newest first)"
+Q2 - ```sql SELECT * FROM payment LIMIT 1; ```sql
+"Retrieves the first row from the customer table"
+
+**Challenge Task**
+- We want to reward our first 10 paying customers.
+- What are the customer ids of the first 10 customers who created a payment?
+
+Solution - ```sql SELECT customer_id FROM payment ORDER BY payment_date ASC LIMIT 10; ```sql
+
+**Challenge Task**
+- A customer wants to quickly rent a video to watch over their short lunch break.
+- What are the titles of the 5 shortest (in length of runtime) movies?
+
+Solution - ```sql SELECT title,length FROM film ORDER BY length ASC LIMIT 5;  ```sql
+
+**Challenge Task**
+- If the previous customer can watch any movie that is 50 minutes or less in run time, how many options does she have?
+
+Solution - ```sql SELECT COUNT(title) FROM film WHERE length <= 50; ```sql
