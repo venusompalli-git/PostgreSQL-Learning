@@ -174,3 +174,23 @@ Q2 - `SELECT * FROM customer WHERE first_name IN ('Jared','Jake','Julie');`
 "Retrieves all customer records where the first name is Jared, Jake, or Julie"
 
 ## LIKE and ILIKE
+1. We've already been able to perform direct comparisons against strings, such as:
+   - `WHERE first_name = 'John'`
+2. But what if we want to match against a general pattern in a string?
+   - All emails ending in `@gmail.com`
+   - All names that begin with an `A`
+3. The `LIKE` operator allows us to perform pattern matching against string data with the use of wildcard characters:
+   - Percent `%`
+     -- Matches any sequence of characters
+   - Underscore `_`
+     -- Matches any single character
+   - Examples :
+     - All names that begin with an ‘A’
+       -- WHERE name LIKE `'A%'`
+     - All names that end with an ‘a’
+       -- WHERE name LIKE `'%a'`
+    - Note: LIKE is case-sensitive. We can use ILIKE for case-insensitive pattern matching
+    - Using the underscore (_) allows us to replace just a single character :
+       -- Get all Mission Impossible films
+       -- WHERE title LIKE 'Mission Impossible _'
+
