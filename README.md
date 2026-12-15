@@ -125,6 +125,7 @@ Q2 - `SELECT * FROM payment LIMIT 1;`
 **Challenge Task**
 - We want to reward our first 10 paying customers.
 - What are the customer ids of the first 10 customers who created a payment?
+  - 
 
 Solution - `SELECT customer_id FROM payment ORDER BY payment_date ASC LIMIT 10;`
 
@@ -193,4 +194,52 @@ Q2 - `SELECT * FROM customer WHERE first_name IN ('Jared','Jake','Julie');`
     - Using the underscore (_) allows us to replace just a single character :
        -- Get all Mission Impossible films
        -- WHERE title LIKE 'Mission Impossible _'
+4. You can use multiple underscores.
+5. Imagine we had version string codes in the format ‘Version#A4’, ‘Version#B7’, etc...
+   - WHERE value LIKE `'Version#__'`
+6. We can also combine pattern matching operators to create more complex patterns
+   - WHERE name LIKE `'_her%'`
+     -- Cheryl
+     -- Theresa
+     -- Sherri
+7. https://www.postgresql.org/docs/12/functions-matching.html
 
+Q1 - `SELECT * FROM customer WHERE first_name LIKE 'J%';`
+"Retrieves all customers whose first name starts with 'J'"
+
+Q2 - `SELECT * FROM customer WHERE first_name ILIKE 'j%' AND last_name ILIKE 's%';`
+"Retrieves all customers whose first name starts with 'J' and last name starts with 'S', regardless of case"
+
+Q3 - `SELECT * FROM customer WHERE first_name LIKE '%her%'`
+"Retrieves all customers whose first name contains 'her' anywhere in the name (case-sensitive)"
+
+Q4 - `SELECT * FROM customer WHERE first_name LIKE '%_her';`
+"Retrieves all customers whose first name ends with any single character followed by 'her' (case-sensitive)"
+
+Q5 - `SELECT * FROM customer WHERE first_name NOT LIKE '%_her';`
+"Retrieves all customers whose first name does not end with any single character followed by 'her' (case-sensitive)"
+
+Q6 - `SELECT * FROM customer WHERE first_name LIKE 'A%' ORDER BY last_name;`
+"Retrieves all customers whose first name starts with 'A', sorted by last name in ascending order"
+
+Q7 - `SELECT * FROM customer WHERE first_name LIKE 'A%' AND last_name NOT LIKE 'B%' ORDER BY last_name;`
+"Retrieves all customers whose first name starts with 'A' and last name does not start with 'B', sorted by last name in ascending order"
+
+**Challenge Task**
+1. How many payment transactions were greater than $5.00?
+   - `SELECT COUNT(amount) FROM payment WHERE amount > 5;`
+
+3. How many actors have a first name that starts with the letter P?
+   - `SELECT COUNT(*) FROM actor WHERE first_name LIKE 'P%';`
+
+5. How many unique districts are our customers from?
+   - `SELECT COUNT(DISTINCT(district)) FROM address;`
+
+6. Retrieve the list of names for those distinct districts from the previous question?
+   - `SELECT DISTINCT(district) FROM address;`
+
+7. How many films have a rating of R and a replacement cost between $5 and $15?
+   - `SELECT COUNT(rating) FROM film WHERE rating = 'R' AND replacement_cost BETWEEN 5 AND 15;`
+
+8. How many films have the word Truman somewhere in the title?
+   - `SELECT COUNT(film) FROM film WHERE title LIKE '%Truman%';`
