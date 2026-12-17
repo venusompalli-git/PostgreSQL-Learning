@@ -1,6 +1,6 @@
 # PostgreSQL-Learning
 My PostgreSQL learning journey with SQL queries, exercises, and practice problems.
-
+## SECTION 1: SQL Statement Fundamentals
 ## SELECT
 `SELECT film_id FROM film;`
 "Retrieves particular column from table"
