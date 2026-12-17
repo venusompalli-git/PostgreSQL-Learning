@@ -243,3 +243,6 @@ Q7 - `SELECT * FROM customer WHERE first_name LIKE 'A%' AND last_name NOT LIKE '
 
 8. How many films have the word Truman somewhere in the title?
    - `SELECT COUNT(film) FROM film WHERE title LIKE '%Truman%';`
+
+## SECTION 2: GROUP BY STATEMENTS
+
