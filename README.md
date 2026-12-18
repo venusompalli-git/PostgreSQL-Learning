@@ -245,4 +245,116 @@ Q7 - `SELECT * FROM customer WHERE first_name LIKE 'A%' AND last_name NOT LIKE '
    - `SELECT COUNT(film) FROM film WHERE title LIKE '%Truman%';`
 
 ## SECTION 2: GROUP BY STATEMENTS
+1. GROUP BY will allow us to aggregate data and apply functions to better understand how data is distributed per category.
+### AGGREGAION FUNCTIONS
+1. SQL provides a variety of aggregate functions.
+2. The main idea behind an aggregate function is to take multiple inputs and return a single output.
+3. https://www.postgresql.org/docs/current/functions-aggregate.html
+4. Most Common Aggregate Functions:
+   - AVG() - returns average value
+   - COUNT() - returns number of values
+   - MAX() - returns maximum value
+   - MIN() - returns minimum value
+   - SUM() - returns the sum of all values
+5. Aggregate function calls happen only in the SELECT clause or the HAVING clause.
+6. Special Notes
+   - AVG() returns a floating point value with many decimal places (e.g. 2.342418...)
+     -- You can use ROUND() to specify precision after the decimal.
+   - COUNT() simply returns the number of rows, which means by convention we just use COUNT(*).
+
+Q1 - `SELECT MIN(replacement_cost) FROM film;`
+"Returns the minimum replacement cost from the film table"
+
+Q2 - `SELECT MAX(replacement_cost) FROM film;`
+"Returns the maximum replacement cost from the film table"
+
+Q3 - `SELECT MIN(replacement_cost),MAX(replacement_cost) FROM film;`
+"Returns the minimum and maximum replacement costs from the film table"
+
+Q4 - `SELECT AVG(replacement_cost) FROM film;`
+"Returns the average replacement cost of all films in the film table"
+
+Q5 - `SELECT ROUND(AVG(replacement_cost),2) FROM film;`
+"Returns the average replacement cost of all films, rounded to 2 decimal places"
+
+Q6 - `SELECT SUM(replacement_cost) FROM film;'
+"Returns the total replacement cost of all films in the film table"
+
+### GROUP BY-PART ONE
+1. GROUP BY is used to group rows that have the same values in a specified column.
+2. We need to choose a categorical column to GROUP BY.
+3. Categorical columns are non-continuous.
+4. Categorical columns can also contain numerical values, such as Class 1, Class 2, and Class 3.
+<img width="948" height="499" alt="image" src="https://github.com/user-attachments/assets/a1a05207-948c-4f28-9431-24d5f27ee214" />
+
+syntax - `SELECT category_col, AGG(data_col) FROM table WHERE category_col != A GROUP BY category_col ORDER BY col name LIMIT 5;`
+"The GROUP BY Clause must appear right after a FROM or WHERE statement"
+
+5. In the SELECT statement, columns must either have an aggregate function or be in the GROUP BY call.
+
+### GROUP BY-PART TWO
+Q1 - `SELECT customer_id FROM payment GROUP BY customer_id;`
+"Returns unique customer IDs from the payment table by grouping records based on customer_id"
+
+Q2 - `SELECT customer_id FROM payment GROUP BY customer_id ORDER BY customer_id;`
+"Returns unique customer IDs from the payment table, sorted in ascending order by customer_id"
+
+Q3 - `SELECT customer_id,SUM(amount) FROM payment GROUP BY customer_id ORDER BY SUM(amount);`
+"Returns each customer ID with their total payment amount, sorted by total amount in ascending order"
+
+Q4 - `SELECT customer_id,COUNT(amount) FROM payment GROUP BY customer_id ORDER BY COUNT(amount);`
+"Returns each customer ID with their total number of payments, sorted by payment count in ascending order"
+
+Q5 - `SELECT customer_id,staff_id,SUM(amount) FROM payment GROUP BY customer_id,staff_id ORDER BY customer_id;`
+"Returns each customer ID and staff ID with their total payment amount, sorted by customer ID in ascending order"
+
+Q6 - `SELECT DATE(payment_date),SUM(amount) FROM payment GROUP BY DATE(payment_date) ORDER BY DATE(payment_date),SUM(amount);`
+"Returns the total payment amount for each date, sorted by payment date in ascending order"
+
+**Challenge Task**
+1. We have two staff members, with Staff IDs 1 and 2. We want to give a bonus to the staff member that handled the most payments. (Most in terms of number of payments processed, not total dollar amount).
+1. How many payments did each staff member handle and who gets the bonus?
+   - `SELECT staff_id,COUNT(amount) FROM payment WHERE staff_id IN (1,2) GROUP BY staff_id; `
+
+2. Corporate HQ is conducting a study on the relationship between replacement cost and a movie MPAA rating (e.g. G, PG, R, etc...).
+2. What is the average replacement cost per MPAA rating?
+2. Note: You may need to expand the AVG column to view correct results.
+   - `SELECT rating,AVG(replacement_cost) FROM film GROUP BY rating;`
+  
+3. We are running a promotion to reward our top 5 customers with coupons.
+3. What are the customer IDs of the top 5 customers by total spend?
+   - `SELECT customer_id,SUM(amount) FROM payment GROUP BY customer_id ORDER BY SUM(amount) DESC LIMIT 5;`
+
+### HAVING
+1. The HAVING clause allows us to filter after an aggregation has already taken place.
+2. HAVING allows us to use the aggregate result as a filter along with a GROUP BY.
+
+Q1 - `SELECT customer_id,SUM(amount) FROM payment GROUP BY customer_id HAVING SUM(amount) > 100;`
+"Returns customer IDs whose total payment amount is greater than 100"
+
+Q2 - `SELECT store_id,COUNT(customer_id) FROM customer GROUP BY store_id HAVING COUNT(customer_id) > 300;`
+"Returns store IDs with more than 300 customers, along with the total number of customers in each store"
+
+**Challenge Task**
+1. We are launching a platinum service for our most loyal customers. We will assign platinum status to customers that have had 40 or more transaction payments.
+1. What customer_ids are eligible for platinum status?
+   - `SELECT customer_id, COUNT(amount) FROM payment GROUP BY customer_id HAVING COUNT(amount) >= 40;`
+  
+2. What are the customer IDs of customers who have spent more than $100 in payment transactions with our staff_id member 2?
+   - `SELECT customer_id, SUM(amount) FROM payment WHERE staff_id = 2 GROUP BY customer_id, HAVING SUM(amount) > 100;`
+  
+## ASSESSMENT 1
+1. Return the customer IDs of customers who have spent at least $110 with the staff member who has an ID of 2?
+   - `SELECT customer_id, SUM(amount) FROM payment WHERE staff_id = 2 GROUP BY customer_id HAVING SUM(amount) > 110;`
+  
+2. How many films begin with the letter J?
+   - `SELECT COUNT(*) FROM film WHERE title LIKE 'J%';`
+  
+  3. What customer has the highest customer ID number whose name starts with an 'E' and has an address ID lower than 500?
+     - `SELECT first_name,last_name FROM customer WHERE first_name LIKE 'E%' AND address_id < 500 ORDER BY customer_id DESC LIMIT 1;`
+    
+
+
+
+
 
